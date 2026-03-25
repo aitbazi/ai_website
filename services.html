@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — NEURAL</title>
+<link rel="stylesheet" href="css/theme.css">
+<style>
+/* ── SERVICES PAGE ── */
+.services-hero {
+  padding: 7rem 0 5rem;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.services-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0,229,255,0.1) 0%, transparent 65%);
+}
+.services-hero h1 { position: relative; z-index: 1; margin-bottom: 1.5rem; }
+.services-hero p { position: relative; z-index: 1; max-width: 600px; margin: 0 auto 3rem; }
+.services-hero .btn { position: relative; z-index: 1; }
+
+/* Service detail */
+.service-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  min-height: 560px;
+}
+.service-section:nth-child(even) .svc-content { order: 2; }
+.service-section:nth-child(even) .svc-visual  { order: 1; }
+.svc-content {
+  padding: 5rem 4vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--border);
+}
+.svc-content h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); margin-bottom: 1.2rem; }
+.svc-content p  { margin-bottom: 2rem; }
+.svc-visual {
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+.svc-visual-card {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  padding: 2rem;
+  width: 100%;
+  max-width: 380px;
+  position: relative;
+  z-index: 1;
+}
+.svc-visual-card .card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.card-dot { width: 8px; height: 8px; border-radius: 50%; }
+.svc-visual-card code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: var(--muted);
+  display: block;
+}
+.svc-visual-card code .kw  { color: var(--accent2); }
+.svc-visual-card code .str { color: var(--gold); }
+.svc-visual-card code .val { color: var(--accent); }
+.svc-visual-card code .cmt { color: #555; }
+.svc-bg-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,229,255,0.06) 0%, transparent 70%);
+}
+
+/* Feature list */
+.feature-list { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.feature-item::before {
+  content: '→';
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Pricing */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.pricing-card {
+  background: var(--bg);
+  padding: 3rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.pricing-card.featured {
+  background: var(--surface);
+  border-top: 2px solid var(--accent);
+}
+.pricing-card.featured::before {
+  content: 'Most Popular';
+  position: absolute;
+  top: 0; right: 0;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+}
+.plan-name {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.plan-price {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.plan-price span { font-size: 1rem; font-weight: 400; color: var(--muted); vertical-align: super; }
+.plan-price sub  { font-size: 0.9rem; font-weight: 400; color: var(--muted); vertical-align: baseline; }
+.plan-desc {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.6;
+}
+.plan-features { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
+.plan-feature {
+  display: flex;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.plan-feature.included { color: var(--text); }
+.plan-feature .check { color: var(--accent); font-size: 0.7rem; }
+.plan-feature .cross  { color: var(--muted); font-size: 0.7rem; }
+
+/* Comparison table */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.compare-table th, .compare-table td {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.compare-table th {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface);
+}
+.compare-table td:first-child { color: var(--text); font-weight: 600; }
+.compare-table td { color: var(--muted); font-family: var(--font-serif); }
+.compare-table tr:hover td { background: var(--surface); }
+.check-yes { color: var(--accent); }
+.check-no  { color: var(--border2); }
+
+@media (max-width: 900px) {
+  .service-section { grid-template-columns: 1fr; }
+  .svc-content { order: 1 !important; border-right: none; border-bottom: 1px solid var(--border); }
+  .svc-visual  { order: 2 !important; }
+  .pricing-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">NEUR<span>A</span>L</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="services.html" class="active">Services</a>
+    <a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+  </div>
+  <a href="contact.html" class="nav-cta">Get Started</a>
+  <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-mobile" id="mobile-menu">
+  <button id="mobile-close" style="position:absolute;top:2rem;right:4vw;background:none;border:none;color:var(--text);font-size:2rem;">✕</button>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+</div>
+
+<main class="page">
+
+  <!-- Hero -->
+  <section class="services-hero">
+    <div class="container">
+      <span class="label" style="display:block;margin-bottom:1.5rem;">What We Offer</span>
+      <h1 class="display anim-fade-up">The Full<br><em class="serif" style="color:var(--accent);">AI Stack</em></h1>
+      <p class="body-lg anim-fade-up anim-delay-1">Every layer of the AI production pipeline — from model training to deployment, retrieval to agents — built for reliability at scale.</p>
+      <a href="contact.html" class="btn btn-primary anim-fade-up anim-delay-2">Start Free Trial →</a>
+    </div>
+  </section>
+
+  <!-- Service 1: Foundation Models -->
+  <div class="service-section">
+    <div class="svc-content anim-fade-up">
+      <span class="label" style="margin-bottom:1.2rem;display:block;">01 / Foundation Models</span>
+      <h2>Train smarter, <em class="serif" style="color:var(--accent);">not harder</em></h2>
+      <p class="body-md">Our fine-tuning platform lets you adapt frontier models to your domain in hours — not weeks. From supervised fine-tuning to full RLHF pipelines with human feedback collection.</p>
+      <div class="feature-list">
+        <div class="feature-item">Supervised fine-tuning on any Llama, Mistral, or proprietary base</div>
+        <div class="feature-item">DPO and RLHF pipelines with built-in feedback collection UI</div>
+        <div class="feature-item">Automatic hyperparameter optimization</div>
+        <div class="feature-item">Quantization to INT4/INT8 for cost-efficient inference</div>
+        <div class="feature-item">Private model registry with versioning and rollback</div>
+      </div>
+      <a href="contact.html" class="btn btn-primary">Start Training →</a>
+    </div>
+    <div class="svc-visual">
+      <div class="svc-bg-glow"></div>
+      <div class="svc-visual-card">
+        <div class="card-header">
+          <div class="card-dot" style="background:#ff5f56;"></div>
+          <div class="card-dot" style="background:#ffbd2e;"></div>
+          <div class="card-dot" style="background:#27c93f;"></div>
+          <span style="font-family:var(--font-mono);font-size:0.6rem;color:var(--muted);margin-left:auto;">fine_tune.py</span>
+        </div>
+        <code>
+<span class="kw">from</span> neural <span class="kw">import</span> FineTuner<br><br>
+trainer = FineTuner(<br>
+&nbsp;&nbsp;base_model=<span class="str">"neural-70b"</span>,<br>
+&nbsp;&nbsp;dataset=<span class="str">"s3://your-data"</span>,<br>
+&nbsp;&nbsp;method=<span class="str">"dpo"</span>,<br>
+&nbsp;&nbsp;epochs=<span class="val">3</span>,<br>
+)<br><br>
+<span class="cmt"># Training starts in seconds</span><br>
+job = trainer.run()<br>
+job.status <span class="cmt"># → "running"</span><br>
+        </code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service 2: Inference -->
+  <div class="service-section">
+    <div class="svc-content anim-fade-up">
+      <span class="label" style="margin-bottom:1.2rem;display:block;">02 / Inference API</span>
+      <h2>Sub-100ms, <em class="serif" style="color:var(--accent2);">at any scale</em></h2>
+      <p class="body-md">Our distributed inference grid spans 14 regions on 3 continents. We handle autoscaling, batching, caching, and failover automatically — so you don't have to.</p>
+      <div class="feature-list">
+        <div class="feature-item">p99 latency under 100ms for 70B models</div>
+        <div class="feature-item">Continuous batching and speculative decoding</div>
+        <div class="feature-item">Streaming and non-streaming response modes</div>
+        <div class="feature-item">14 global regions with automatic geo-routing</div>
+        <div class="feature-item">99.9% uptime SLA with credit-backed guarantees</div>
+      </div>
+      <a href="contact.html" class="btn btn-outline">View API Docs →</a>
+    </div>
+    <div class="svc-visual">
+      <div class="svc-bg-glow" style="background:radial-gradient(ellipse at 50% 50%,rgba(255,61,107,0.06) 0%,transparent 70%);"></div>
+      <div class="svc-visual-card">
+        <div class="card-header">
+          <div class="card-dot" style="background:#ff5f56;"></div>
+          <div class="card-dot" style="background:#ffbd2e;"></div>
+          <div class="card-dot" style="background:#27c93f;"></div>
+          <span style="font-family:var(--font-mono);font-size:0.6rem;color:var(--muted);margin-left:auto;">inference.ts</span>
+        </div>
+        <code>
+<span class="kw">const</span> client = <span class="kw">new</span> Neural(<br>
+&nbsp;&nbsp;apiKey: process.env.<span class="val">NEURAL_KEY</span><br>
+)<br><br>
+<span class="kw">const</span> stream = <span class="kw">await</span> client<br>
+&nbsp;&nbsp;.chat.stream({<br>
+&nbsp;&nbsp;&nbsp;&nbsp;model: <span class="str">"neural-70b"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;messages: [{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;role: <span class="str">"user"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;content: prompt<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}]<br>
+&nbsp;&nbsp;})<br><br>
+<span class="cmt">// p99 < 80ms · auto-scaled</span>
+        </code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service 3: RAG -->
+  <div class="service-section">
+    <div class="svc-content anim-fade-up">
+      <span class="label" style="margin-bottom:1.2rem;display:block;">03 / RAG & Knowledge</span>
+      <h2>Your data, <em class="serif" style="color:var(--gold);">queryable</em></h2>
+      <p class="body-md">Retrieval-augmented generation that actually works in production. Connect your vector store, documents, databases, or APIs — and let your AI access them at inference time.</p>
+      <div class="feature-list">
+        <div class="feature-item">Semantic search over 50M+ document chunks</div>
+        <div class="feature-item">Hybrid BM25 + dense retrieval with reranking</div>
+        <div class="feature-item">Native connectors for Postgres, S3, Notion, Confluence</div>
+        <div class="feature-item">Knowledge graph traversal with entity resolution</div>
+        <div class="feature-item">Citation extraction and hallucination detection</div>
+      </div>
+      <a href="contact.html" class="btn btn-primary">Build RAG Pipeline →</a>
+    </div>
+    <div class="svc-visual">
+      <div class="svc-bg-glow" style="background:radial-gradient(ellipse at 50% 50%,rgba(240,192,96,0.06) 0%,transparent 70%);"></div>
+      <div class="svc-visual-card">
+        <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--muted);margin-bottom:1rem;">Query latency · p50/p99</div>
+        <div style="display:flex;flex-direction:column;gap:1.2rem;">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-family:var(--font-mono);font-size:0.58rem;color:var(--muted);">
+              <span>Semantic search</span><span style="color:var(--accent);">18ms</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" data-width="18%" style="background:var(--accent);"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-family:var(--font-mono);font-size:0.58rem;color:var(--muted);">
+              <span>Hybrid rerank</span><span style="color:var(--gold);">42ms</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" data-width="42%" style="background:var(--gold);"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-family:var(--font-mono);font-size:0.58rem;color:var(--muted);">
+              <span>Full RAG response</span><span style="color:var(--accent2);">78ms</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" data-width="78%" style="background:var(--accent2);"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pricing -->
+  <section class="section" style="border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="section-eyebrow"><span class="label">Pricing</span></div>
+      <h2 class="heading-xl anim-fade-up" style="margin-bottom:0.75rem;">Simple, transparent pricing</h2>
+      <p class="body-lg anim-fade-up anim-delay-1" style="margin-bottom:3.5rem;">Start free. Scale without surprises.</p>
+      <div class="pricing-grid">
+        <div class="pricing-card anim-fade-up">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price"><span>$</span>0<sub>/mo</sub></div>
+          <div class="plan-desc">Perfect for prototyping and personal projects. No credit card required.</div>
+          <div class="plan-features">
+            <div class="plan-feature included"><span class="check">✓</span> 1M tokens/month</div>
+            <div class="plan-feature included"><span class="check">✓</span> neural-7b model access</div>
+            <div class="plan-feature included"><span class="check">✓</span> REST API + SDKs</div>
+            <div class="plan-feature included"><span class="check">✓</span> Community support</div>
+            <div class="plan-feature"><span class="cross">✗</span> Fine-tuning</div>
+            <div class="plan-feature"><span class="cross">✗</span> RAG pipeline</div>
+            <div class="plan-feature"><span class="cross">✗</span> SLA guarantee</div>
+          </div>
+          <a href="contact.html" class="btn btn-ghost" style="width:100%;justify-content:center;">Get Started Free</a>
+        </div>
+        <div class="pricing-card featured anim-fade-up anim-delay-1">
+          <div class="plan-name">Pro</div>
+          <div class="plan-price" style="color:var(--accent);"><span>$</span>299<sub>/mo</sub></div>
+          <div class="plan-desc">For teams building production applications with real usage requirements.</div>
+          <div class="plan-features">
+            <div class="plan-feature included"><span class="check">✓</span> 100M tokens/month</div>
+            <div class="plan-feature included"><span class="check">✓</span> All models incl. 70B</div>
+            <div class="plan-feature included"><span class="check">✓</span> Fine-tuning (10 runs/mo)</div>
+            <div class="plan-feature included"><span class="check">✓</span> RAG pipeline</div>
+            <div class="plan-feature included"><span class="check">✓</span> 99.9% uptime SLA</div>
+            <div class="plan-feature included"><span class="check">✓</span> Priority support</div>
+            <div class="plan-feature"><span class="cross">✗</span> Custom fine-tuning quota</div>
+          </div>
+          <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;">Start Pro Trial</a>
+        </div>
+        <div class="pricing-card anim-fade-up anim-delay-2">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price">Custom</div>
+          <div class="plan-desc">For organizations that need scale, security, and dedicated infrastructure.</div>
+          <div class="plan-features">
+            <div class="plan-feature included"><span class="check">✓</span> Unlimited tokens</div>
+            <div class="plan-feature included"><span class="check">✓</span> Private model deployment</div>
+            <div class="plan-feature included"><span class="check">✓</span> Unlimited fine-tuning</div>
+            <div class="plan-feature included"><span class="check">✓</span> VPC / on-prem options</div>
+            <div class="plan-feature included"><span class="check">✓</span> 99.99% uptime SLA</div>
+            <div class="plan-feature included"><span class="check">✓</span> Dedicated support team</div>
+            <div class="plan-feature included"><span class="check">✓</span> SOC 2 + HIPAA compliance</div>
+          </div>
+          <a href="contact.html" class="btn btn-ghost" style="width:100%;justify-content:center;">Talk to Sales →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo">NEUR<span>A</span>L</div><p>Building the intelligence infrastructure for the next era.</p><div class="social-links"><a href="#" class="social-link">𝕏</a><a href="#" class="social-link">in</a><a href="#" class="social-link">gh</a></div></div>
+      <div class="footer-col"><h4>Platform</h4><ul><li><a href="services.html">Foundation Models</a></li><li><a href="services.html">Inference API</a></li><li><a href="services.html">RAG Pipeline</a></li><li><a href="services.html">Agents</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Careers</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Security</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 NEURAL Technologies.</p><p>Built with precision · Powered by intelligence</p></div>
+  </div>
+</footer>
+<script src="js/theme.js"></script>
+</body>
+</html>

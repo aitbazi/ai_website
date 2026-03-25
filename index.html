@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEURAL — The Future of AI</title>
+<link rel="stylesheet" href="css/theme.css">
+<style>
+/* ── HOME PAGE STYLES ── */
+
+/* Hero */
+.hero {
+  min-height: calc(100vh - var(--nav-h));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 4vw 6rem 5vw;
+  position: relative;
+  z-index: 1;
+}
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-eyebrow-dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse-glow 2s infinite;
+}
+.hero h1 {
+  animation: fadeUp 0.8s ease 0.1s both;
+  margin-bottom: 2rem;
+}
+.hero h1 .accent { color: var(--accent); }
+.hero h1 .accent2 { color: var(--accent2); }
+.hero-desc {
+  animation: fadeUp 0.8s ease 0.2s both;
+  max-width: 520px;
+  margin-bottom: 3rem;
+}
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border);
+  animation: fadeUp 0.8s ease 0.4s both;
+}
+
+/* Hero right — canvas */
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--bg) 0%, transparent 30%);
+  z-index: 1;
+}
+.hero-badge {
+  position: absolute;
+  bottom: 3rem;
+  right: 3rem;
+  z-index: 2;
+  border: 1px solid var(--border2);
+  background: rgba(13,13,20,0.8);
+  backdrop-filter: blur(12px);
+  padding: 1.2rem 1.6rem;
+  min-width: 180px;
+  animation: float 4s ease-in-out infinite;
+}
+.hero-badge .badge-val {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.04em;
+}
+.hero-badge .badge-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Partners */
+.partners {
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.partners-track {
+  display: flex;
+  gap: 4rem;
+  align-items: center;
+  animation: ticker-scroll 20s linear infinite;
+  width: max-content;
+}
+.partner-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  opacity: 0.5;
+  white-space: nowrap;
+  transition: opacity var(--transition);
+}
+.partner-name:hover { opacity: 1; color: var(--text); }
+
+/* Services teaser */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.svc-card {
+  background: var(--bg);
+  padding: 3rem 2.5rem;
+  transition: background var(--transition);
+  position: relative;
+}
+.svc-card:hover { background: var(--surface); }
+.svc-icon {
+  width: 52px; height: 52px;
+  border: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.svc-card:hover .svc-icon {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--glow);
+}
+.svc-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+.svc-num {
+  position: absolute;
+  top: 2rem; right: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--border2);
+  letter-spacing: 0.1em;
+}
+
+/* How it works */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 0;
+  position: relative;
+}
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 40px; left: 0; right: 0;
+  height: 1px;
+  background: var(--border);
+  z-index: 0;
+}
+.step {
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.step-dot {
+  width: 80px; height: 80px;
+  border: 1px solid var(--border2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  background: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--accent);
+  transition: all var(--transition);
+}
+.step:hover .step-dot {
+  border-color: var(--accent);
+  box-shadow: 0 0 30px var(--glow);
+  background: rgba(0,229,255,0.05);
+}
+.step h4 { font-size: 0.95rem; margin-bottom: 0.6rem; }
+
+/* Testimonials */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 1.5rem;
+}
+.testimonial-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition);
+}
+.testimonial-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 1rem; right: 1.5rem;
+  font-family: var(--font-serif);
+  font-size: 5rem;
+  color: var(--border);
+  line-height: 1;
+}
+.testimonial-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+.testimonial-stars {
+  display: flex; gap: 4px;
+  margin-bottom: 1rem;
+}
+.testimonial-stars span { color: var(--gold); font-size: 0.75rem; }
+.testimonial-text {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+.author-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--bg);
+  flex-shrink: 0;
+}
+.author-name { font-size: 0.85rem; font-weight: 700; }
+.author-role {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* CTA Banner */
+.cta-banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6rem 4vw;
+  text-align: center;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0,229,255,0.12) 0%, transparent 65%);
+}
+.cta-banner h2 { position: relative; z-index: 1; margin-bottom: 1.5rem; }
+.cta-banner p  { position: relative; z-index: 1; margin-bottom: 2.5rem; }
+.cta-banner .btn { position: relative; z-index: 1; }
+.cta-glow-circle {
+  position: absolute;
+  width: 600px; height: 600px;
+  border: 1px solid rgba(0,229,255,0.06);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+}
+.cta-glow-circle:nth-child(2) { width: 400px; height: 400px; border-color: rgba(0,229,255,0.1); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 2rem; flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ── NAV ── -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">NEUR<span>A</span>L</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <a href="contact.html" class="nav-cta">Get Started</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="nav-mobile" id="mobile-menu">
+  <button id="mobile-close" style="position:absolute;top:2rem;right:4vw;background:none;border:none;color:var(--text);font-size:2rem;line-height:1;">✕</button>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<main class="page">
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-dot"></div>
+        <span class="label">AI Platform · Est. 2026</span>
+      </div>
+      <h1 class="display">
+        Intelli&shy;gence<br>
+        <span class="accent">Re</span><span class="accent2">imag</span>ined
+      </h1>
+      <p class="hero-desc body-lg">We build AI systems that think beyond boundaries — transforming the way businesses operate, create, and evolve in an age of machine intelligence.</p>
+      <div class="hero-actions">
+        <a href="services.html" class="btn btn-primary">Explore Platform →</a>
+        <a href="about.html" class="btn btn-ghost">Our Mission</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-block">
+          <div class="num"><span data-count="99.9" data-suffix="%" data-decimals="1">0%</span></div>
+          <div class="stat-label">Uptime SLA</div>
+        </div>
+        <div class="stat-block">
+          <div class="num"><span data-count="2.4" data-suffix="M" data-decimals="1">0M</span></div>
+          <div class="stat-label">API calls / day</div>
+        </div>
+        <div class="stat-block">
+          <div class="num"><span data-count="340" data-suffix="+">0+</span></div>
+          <div class="stat-label">Enterprises</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <canvas class="hero-canvas" id="heroCanvas"></canvas>
+      <div class="hero-badge">
+        <div class="badge-val">↑ 94%</div>
+        <div class="badge-label">Accuracy · GPT pipeline</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TICKER ── -->
+  <div class="ticker-bar">
+    <div class="ticker-track" id="ticker">
+      <span>Model accuracy <b>94.7%</b></span>
+      <span>Latency <b>&lt;80ms</b></span>
+      <span>New: Vision API <em>LIVE</em></span>
+      <span>Customers <b>340+</b></span>
+      <span>Languages supported <b>47</b></span>
+      <span>Parameters <b>1.8T</b></span>
+      <span>Carbon neutral <em>since 2025</em></span>
+      <span>SOC 2 <b>Type II Certified</b></span>
+      <span>Model accuracy <b>94.7%</b></span>
+      <span>Latency <b>&lt;80ms</b></span>
+      <span>New: Vision API <em>LIVE</em></span>
+      <span>Customers <b>340+</b></span>
+      <span>Languages supported <b>47</b></span>
+      <span>Parameters <b>1.8T</b></span>
+      <span>Carbon neutral <em>since 2025</em></span>
+      <span>SOC 2 <b>Type II Certified</b></span>
+    </div>
+  </div>
+
+  <!-- ── PARTNERS ── -->
+  <div class="partners container">
+    <p class="label label-muted" style="text-align:center;margin-bottom:2rem;">Trusted by world-class teams</p>
+    <div style="overflow:hidden;">
+      <div class="partners-track">
+        <span class="partner-name">OpenLogic</span>
+        <span class="partner-name">QuantumLeap</span>
+        <span class="partner-name">Synthara</span>
+        <span class="partner-name">DeepAxis</span>
+        <span class="partner-name">Nexora</span>
+        <span class="partner-name">VectorPath</span>
+        <span class="partner-name">Cortex AI</span>
+        <span class="partner-name">Epoch Systems</span>
+        <span class="partner-name">OpenLogic</span>
+        <span class="partner-name">QuantumLeap</span>
+        <span class="partner-name">Synthara</span>
+        <span class="partner-name">DeepAxis</span>
+        <span class="partner-name">Nexora</span>
+        <span class="partner-name">VectorPath</span>
+        <span class="partner-name">Cortex AI</span>
+        <span class="partner-name">Epoch Systems</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SERVICES TEASER ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-eyebrow">
+        <span class="label">What We Build</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;">
+        <h2 class="heading-xl anim-fade-up" style="max-width:520px;">The Full AI Stack, Unified</h2>
+        <a href="services.html" class="btn btn-ghost anim-fade-up anim-delay-2">All Services →</a>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card anim-fade-up">
+          <div class="svc-num">01</div>
+          <div class="svc-icon">🧠</div>
+          <h3>Foundation Models</h3>
+          <p class="body-sm">Train and fine-tune large language models on your proprietary data. From embeddings to RLHF pipelines.</p>
+        </div>
+        <div class="svc-card anim-fade-up anim-delay-1">
+          <div class="svc-num">02</div>
+          <div class="svc-icon">⚡</div>
+          <h3>Inference Infrastructure</h3>
+          <p class="body-sm">Sub-100ms response times at any scale. Our distributed inference layer handles millions of requests per day.</p>
+        </div>
+        <div class="svc-card anim-fade-up anim-delay-2">
+          <div class="svc-num">03</div>
+          <div class="svc-icon">🔍</div>
+          <h3>RAG & Knowledge Graphs</h3>
+          <p class="body-sm">Connect your AI to your data. Retrieval-augmented generation with semantic search and graph traversal.</p>
+        </div>
+        <div class="svc-card anim-fade-up anim-delay-1">
+          <div class="svc-num">04</div>
+          <div class="svc-icon">🤖</div>
+          <h3>Agentic Systems</h3>
+          <p class="body-sm">Autonomous AI agents that plan, act, and learn. From task automation to multi-agent orchestration.</p>
+        </div>
+        <div class="svc-card anim-fade-up anim-delay-2">
+          <div class="svc-num">05</div>
+          <div class="svc-icon">👁</div>
+          <h3>Vision & Multimodal</h3>
+          <p class="body-sm">Understand images, video, and documents. Our multimodal pipelines handle structured and unstructured visual data.</p>
+        </div>
+        <div class="svc-card anim-fade-up anim-delay-3">
+          <div class="svc-num">06</div>
+          <div class="svc-icon">🛡</div>
+          <h3>AI Safety & Guardrails</h3>
+          <p class="body-sm">Built-in content moderation, hallucination detection, and compliance layers for enterprise-grade safety.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="section-sm" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="section-eyebrow">
+        <span class="label">How It Works</span>
+      </div>
+      <h2 class="heading-xl anim-fade-up" style="margin-bottom:4rem;text-align:center;">From Data to Deployment<br><em class="serif" style="color:var(--muted);">in Four Steps</em></h2>
+      <div class="steps">
+        <div class="step anim-fade-up">
+          <div class="step-dot">01</div>
+          <h4>Connect Your Data</h4>
+          <p class="body-sm" style="margin-top:0.5rem;">Pipe in structured or unstructured data from any source — databases, APIs, documents.</p>
+        </div>
+        <div class="step anim-fade-up anim-delay-1">
+          <div class="step-dot">02</div>
+          <h4>Configure the Model</h4>
+          <p class="body-sm" style="margin-top:0.5rem;">Choose a base model, apply fine-tuning, and configure safety and retrieval settings.</p>
+        </div>
+        <div class="step anim-fade-up anim-delay-2">
+          <div class="step-dot">03</div>
+          <h4>Deploy via API</h4>
+          <p class="body-sm" style="margin-top:0.5rem;">One-click deployment to our global inference grid. RESTful API with SDKs for every major language.</p>
+        </div>
+        <div class="step anim-fade-up anim-delay-3">
+          <div class="step-dot">04</div>
+          <h4>Monitor & Improve</h4>
+          <p class="body-sm" style="margin-top:0.5rem;">Real-time dashboards, latency tracking, drift detection, and continuous fine-tuning loops.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-eyebrow">
+        <span class="label">Testimonials</span>
+      </div>
+      <h2 class="heading-xl anim-fade-up" style="margin-bottom:3rem;">Builders Trust NEURAL</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card anim-fade-up">
+          <div class="testimonial-stars"><span>★★★★★</span></div>
+          <p class="testimonial-text">"NEURAL's inference layer reduced our p99 latency from 800ms to 60ms. We processed 40 million tokens on launch day without a single hiccup."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MK</div>
+            <div>
+              <div class="author-name">Mia Kowalski</div>
+              <div class="author-role">CTO · Synthara</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card anim-fade-up anim-delay-1">
+          <div class="testimonial-stars"><span>★★★★★</span></div>
+          <p class="testimonial-text">"The RAG pipeline was production-ready in a week. Our legal team can now query 10 years of contracts in plain English. Transformative."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">JO</div>
+            <div>
+              <div class="author-name">James Okoro</div>
+              <div class="author-role">Head of Engineering · Nexora</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card anim-fade-up anim-delay-2">
+          <div class="testimonial-stars"><span>★★★★★</span></div>
+          <p class="testimonial-text">"We evaluated five AI platforms. NEURAL won on every dimension — performance, safety tooling, and the support team actually knows what they're doing."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SL</div>
+            <div>
+              <div class="author-name">Sofia Lindqvist</div>
+              <div class="author-role">VP Product · DeepAxis</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA BANNER ── -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-banner anim-fade-up">
+        <div class="cta-glow-circle"></div>
+        <div class="cta-glow-circle"></div>
+        <span class="label" style="margin-bottom:1.5rem;display:block;">Ready to start?</span>
+        <h2 class="heading-xl" style="margin-bottom:1.5rem;">Build the future<br>with us today.</h2>
+        <p class="body-lg" style="max-width:500px;margin:0 auto 2.5rem;">Start for free. No credit card required. Upgrade when you need to scale.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary">Start Free Trial</a>
+          <a href="about.html" class="btn btn-ghost">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">NEUR<span>A</span>L</div>
+        <p>Building the intelligence infrastructure for the next era of technology. We believe AI should be powerful, safe, and accessible to every team.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">𝕏</a>
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">gh</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="services.html">Foundation Models</a></li>
+          <li><a href="services.html">Inference API</a></li>
+          <li><a href="services.html">RAG Pipeline</a></li>
+          <li><a href="services.html">Agents</a></li>
+          <li><a href="services.html">Safety Layer</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Compliance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NEURAL Technologies. All rights reserved.</p>
+      <p>Built with precision · Powered by intelligence</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/theme.js"></script>
+<script>
+// Hero Neural Canvas
+(function() {
+  const canvas = document.getElementById('heroCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, nodes = [];
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  new ResizeObserver(resize).observe(canvas);
+
+  for (let i = 0; i < 100; i++) {
+    nodes.push({
+      x: Math.random(), y: Math.random(),
+      vx: (Math.random()-0.5)*0.002,
+      vy: (Math.random()-0.5)*0.002,
+      r: Math.random()*2+0.5,
+      p: Math.random()*Math.PI*2
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    const t = Date.now()/1000;
+    nodes.forEach(n => {
+      n.p += 0.02;
+      n.x += n.vx; n.y += n.vy;
+      if (n.x<0||n.x>1) n.vx*=-1;
+      if (n.y<0||n.y>1) n.vy*=-1;
+    });
+    for (let i=0;i<nodes.length;i++) {
+      const a = nodes[i];
+      for (let j=i+1;j<nodes.length;j++) {
+        const b = nodes[j];
+        const dx=(a.x-b.x)*W, dy=(a.y-b.y)*H;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if (d<120) {
+          ctx.beginPath();
+          ctx.strokeStyle=`rgba(0,229,255,${(1-d/120)*0.25})`;
+          ctx.lineWidth=0.5;
+          ctx.moveTo(a.x*W,a.y*H);
+          ctx.lineTo(b.x*W,b.y*H);
+          ctx.stroke();
+        }
+      }
+    }
+    nodes.forEach(n => {
+      const glow=(Math.sin(n.p)+1)/2;
+      const g=ctx.createRadialGradient(n.x*W,n.y*H,0,n.x*W,n.y*H,n.r*8);
+      g.addColorStop(0,`rgba(0,229,255,${0.4*glow})`);
+      g.addColorStop(1,'transparent');
+      ctx.beginPath();
+      ctx.arc(n.x*W,n.y*H,n.r*8,0,Math.PI*2);
+      ctx.fillStyle=g; ctx.fill();
+      ctx.beginPath();
+      ctx.arc(n.x*W,n.y*H,n.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${0.6+0.4*glow})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

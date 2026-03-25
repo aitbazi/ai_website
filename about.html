@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — NEURAL</title>
+<link rel="stylesheet" href="css/theme.css">
+<style>
+/* ── ABOUT PAGE ── */
+.about-hero {
+  padding: 7rem 0 5rem;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.about-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(0,229,255,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 50%, rgba(255,61,107,0.06) 0%, transparent 60%);
+}
+.about-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+.about-title {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+  margin-bottom: 5rem;
+}
+.about-title h1 { font-size: clamp(3rem, 8vw, 7rem); letter-spacing: -0.05em; line-height: 0.95; }
+.about-title p  { color: var(--muted); font-family: var(--font-serif); font-size: 1.15rem; line-height: 1.75; padding-bottom: 0.5rem; }
+
+.mission-block {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 6rem;
+  align-items: center;
+}
+.mission-block .big-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.4;
+  font-style: italic;
+  color: var(--text);
+}
+.mission-block .big-text em { color: var(--accent); font-style: normal; }
+
+/* Values */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 1.5px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.value-item {
+  background: var(--bg);
+  padding: 3rem;
+  transition: background var(--transition);
+}
+.value-item:hover { background: var(--surface); }
+.value-num {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+}
+.value-item h3 { font-size: 1.4rem; margin-bottom: 0.75rem; }
+
+/* Team */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 2rem;
+}
+.team-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.team-card:hover { border-color: var(--border2); transform: translateY(-4px); }
+.team-avatar {
+  height: 280px;
+  position: relative;
+  overflow: hidden;
+}
+.team-avatar-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.team-initials {
+  font-size: 4rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  opacity: 0.08;
+}
+.team-avatar-icon {
+  position: relative;
+  z-index: 1;
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.8rem;
+  border: 2px solid var(--border2);
+}
+.team-info {
+  padding: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.team-name { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.team-role {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.team-bio {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-top: 0.75rem;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 3rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), var(--border), transparent);
+}
+.tl-item {
+  position: relative;
+  padding: 2rem 0 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -3.3rem;
+  top: 2.3rem;
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--glow);
+}
+.tl-year {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.tl-item h4 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.tl-item p  { font-family: var(--font-serif); font-style: italic; color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+
+/* Metrics bar */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.metric-cell {
+  padding: 3rem 2rem;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+.metric-cell:last-child { border-right: none; }
+
+@media (max-width: 900px) {
+  .about-title { grid-template-columns: 1fr; gap: 2rem; }
+  .mission-block { grid-template-columns: 1fr; gap: 3rem; }
+  .values-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+  .metrics-row { grid-template-columns: 1fr 1fr; }
+  .metric-cell:nth-child(2) { border-right: none; }
+  .metric-cell:nth-child(3) { border-top: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">NEUR<span>A</span>L</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About</a>
+    <a href="services.html">Services</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <a href="contact.html" class="nav-cta">Get Started</a>
+  <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-mobile" id="mobile-menu">
+  <button id="mobile-close" style="position:absolute;top:2rem;right:4vw;background:none;border:none;color:var(--text);font-size:2rem;">✕</button>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+</div>
+
+<main class="page">
+
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="container about-hero-inner">
+      <div class="section-eyebrow"><span class="label">Our Story</span></div>
+      <div class="about-title">
+        <h1 class="anim-fade-up">We Build<br><em class="serif" style="color:var(--accent);">Minds</em><br>for Machines</h1>
+        <p class="anim-fade-up anim-delay-2">NEURAL was founded in 2022 by a team of AI researchers, systems engineers, and product builders who believed that the infrastructure layer of the AI revolution was still unbuilt. Three years and 340 enterprise customers later, we're just getting started.</p>
+      </div>
+
+      <div class="glow-line"></div>
+      <div style="height:4rem;"></div>
+
+      <div class="mission-block">
+        <div>
+          <span class="label" style="display:block;margin-bottom:1.5rem;">Our Mission</span>
+          <p class="big-text anim-fade-up">"To make advanced AI infrastructure <em>as reliable and accessible</em> as cloud computing — for every team, at every scale."</p>
+        </div>
+        <div class="anim-fade-up anim-delay-2">
+          <p class="body-md" style="margin-bottom:1.5rem;">We believe the teams building the future shouldn't have to reinvent the wheel on inference, fine-tuning, retrieval, and safety. Those are solved problems — or at least, we've solved them.</p>
+          <p class="body-md" style="margin-bottom:2rem;">Our platform abstracts away the hardest parts of production AI, so your team can focus on what only you can build.</p>
+          <a href="services.html" class="btn btn-primary">Explore the Platform →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics -->
+  <div class="metrics-row anim-fade-up">
+    <div class="metric-cell">
+      <div class="stat-block">
+        <div class="num"><span data-count="340" data-suffix="+">0+</span></div>
+        <div class="stat-label">Enterprise Customers</div>
+      </div>
+    </div>
+    <div class="metric-cell">
+      <div class="stat-block">
+        <div class="num"><span data-count="2.4" data-suffix="B" data-decimals="1">0B</span></div>
+        <div class="stat-label">Tokens / Month</div>
+      </div>
+    </div>
+    <div class="metric-cell">
+      <div class="stat-block">
+        <div class="num"><span data-count="47" data-suffix="">0</span></div>
+        <div class="stat-label">Countries Served</div>
+      </div>
+    </div>
+    <div class="metric-cell">
+      <div class="stat-block">
+        <div class="num"><span data-count="99.9" data-suffix="%" data-decimals="1">0%</span></div>
+        <div class="stat-label">Uptime SLA</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Values -->
+  <section class="section">
+    <div class="container">
+      <div class="section-eyebrow"><span class="label">What We Believe</span></div>
+      <h2 class="heading-xl anim-fade-up" style="margin-bottom:3rem;">Our Core Values</h2>
+      <div class="values-grid">
+        <div class="value-item anim-fade-up">
+          <div class="value-num">01</div>
+          <h3>Intelligence without arrogance</h3>
+          <p class="body-sm" style="margin-top:0.75rem;">The smartest systems are humble. We build AI that knows what it doesn't know, and surfaces uncertainty clearly to users and developers.</p>
+        </div>
+        <div class="value-item anim-fade-up anim-delay-1">
+          <div class="value-num">02</div>
+          <h3>Safety is not a constraint</h3>
+          <p class="body-sm" style="margin-top:0.75rem;">We reject the framing that safety and capability trade off. The best AI systems are safe because they are well-designed, not despite it.</p>
+        </div>
+        <div class="value-item anim-fade-up anim-delay-2">
+          <div class="value-num">03</div>
+          <h3>Speed compounds</h3>
+          <p class="body-sm" style="margin-top:0.75rem;">In AI, iteration velocity determines outcomes. We obsess over feedback loops — for our models, our customers, and ourselves.</p>
+        </div>
+        <div class="value-item anim-fade-up anim-delay-3">
+          <div class="value-num">04</div>
+          <h3>Infrastructure is strategy</h3>
+          <p class="body-sm" style="margin-top:0.75rem;">The teams that win on AI won't be those with the best ideas — they'll be the ones who can execute those ideas reliably at scale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section-sm" style="border-top:1px solid var(--border);padding-top:5rem;">
+    <div class="container">
+      <div class="section-eyebrow"><span class="label">The People</span></div>
+      <h2 class="heading-xl anim-fade-up" style="margin-bottom:3rem;">Leadership Team</h2>
+      <div class="team-grid">
+        <div class="team-card anim-fade-up">
+          <div class="team-avatar" style="background:linear-gradient(135deg,rgba(0,229,255,0.1),rgba(0,229,255,0.04));">
+            <div class="team-avatar-bg"><div class="team-initials">AK</div></div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;">
+              <div class="team-avatar-icon" style="background:linear-gradient(135deg,var(--accent),rgba(0,229,255,0.5));color:var(--bg);">A</div>
+            </div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Dr. Aiko Kimura</div>
+            <div class="team-role">CEO & Co-Founder</div>
+            <p class="team-bio">Former AI lead at DeepMind. PhD in Probabilistic Graphical Models from MIT. Led research on scalable RLHF before founding NEURAL.</p>
+          </div>
+        </div>
+        <div class="team-card anim-fade-up anim-delay-1">
+          <div class="team-avatar" style="background:linear-gradient(135deg,rgba(255,61,107,0.1),rgba(255,61,107,0.04));">
+            <div class="team-avatar-bg"><div class="team-initials">MR</div></div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;">
+              <div class="team-avatar-icon" style="background:linear-gradient(135deg,var(--accent2),rgba(255,61,107,0.5));color:var(--bg);">M</div>
+            </div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Marcus Reyes</div>
+            <div class="team-role">CTO & Co-Founder</div>
+            <p class="team-bio">Built distributed ML infrastructure at Meta and Stripe. Expert in low-latency inference systems and GPU cluster orchestration at scale.</p>
+          </div>
+        </div>
+        <div class="team-card anim-fade-up anim-delay-2">
+          <div class="team-avatar" style="background:linear-gradient(135deg,rgba(240,192,96,0.1),rgba(240,192,96,0.04));">
+            <div class="team-avatar-bg"><div class="team-initials">PN</div></div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;">
+              <div class="team-avatar-icon" style="background:linear-gradient(135deg,var(--gold),rgba(240,192,96,0.5));color:var(--bg);">P</div>
+            </div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Priya Nair</div>
+            <div class="team-role">Chief Product Officer</div>
+            <p class="team-bio">Previously led developer experience at Anthropic and product at Hugging Face. Champion of developer-first AI tooling and API design.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section" style="border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="grid-2" style="gap:6rem;">
+        <div>
+          <div class="section-eyebrow"><span class="label">Our Journey</span></div>
+          <h2 class="heading-xl anim-fade-up" style="margin-bottom:1rem;">How We Got Here</h2>
+          <p class="body-lg anim-fade-up anim-delay-1">From a three-person research project to the backbone of hundreds of AI products — our story is one of compounding conviction.</p>
+        </div>
+        <div class="timeline anim-fade-up anim-delay-2">
+          <div class="tl-item">
+            <div class="tl-year">Q1 2022</div>
+            <h4>Founded in a rented GPU cluster</h4>
+            <p>Aiko, Marcus, and Priya quit their jobs with a shared belief: the inference problem was completely unsolved for production AI.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Q4 2022</div>
+            <h4>First $8M seed round</h4>
+            <p>Backed by Index Ventures and a syndicate of AI research alumni. Used to build the core inference engine and hire the first 12 engineers.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Q2 2023</div>
+            <h4>100ms inference milestone</h4>
+            <p>Hit sub-100ms p99 latency on 70B parameter models — a benchmark that no competitor had achieved at the time.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Q1 2024</div>
+            <h4>Series B · $120M</h4>
+            <p>Led by Sequoia. Expanded to 14 global inference regions. Launched the RAG API and agent orchestration layer.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2026</div>
+            <h4>340+ enterprise customers worldwide</h4>
+            <p>Processing over 2.4 billion tokens per month across 47 countries. Still obsessively focused on the infrastructure layer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-sm">
+    <div class="container" style="text-align:center;">
+      <span class="label" style="display:block;margin-bottom:1.5rem;">Join the team</span>
+      <h2 class="heading-xl anim-fade-up" style="margin-bottom:1.5rem;">We're hiring across<br>all disciplines.</h2>
+      <p class="body-lg anim-fade-up anim-delay-1" style="margin:0 auto 2.5rem;max-width:480px;">Research, engineering, product, design — if you believe in what we're building, we want to talk.</p>
+      <a href="contact.html" class="btn btn-primary anim-fade-up anim-delay-2">See Open Roles →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo">NEUR<span>A</span>L</div><p>Building the intelligence infrastructure for the next era of technology.</p><div class="social-links"><a href="#" class="social-link">𝕏</a><a href="#" class="social-link">in</a><a href="#" class="social-link">gh</a></div></div>
+      <div class="footer-col"><h4>Platform</h4><ul><li><a href="services.html">Foundation Models</a></li><li><a href="services.html">Inference API</a></li><li><a href="services.html">RAG Pipeline</a></li><li><a href="services.html">Agents</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Careers</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Security</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 NEURAL Technologies.</p><p>Built with precision · Powered by intelligence</p></div>
+  </div>
+</footer>
+<script src="js/theme.js"></script>
+</body>
+</html>

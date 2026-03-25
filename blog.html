@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — NEURAL</title>
+<link rel="stylesheet" href="css/theme.css">
+<style>
+/* ── BLOG PAGE ── */
+.blog-hero {
+  padding: 7rem 0 4rem;
+  border-bottom: 1px solid var(--border);
+}
+.blog-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+}
+.blog-hero h1 { font-size: clamp(3rem, 7vw, 6rem); letter-spacing: -0.05em; line-height: 0.95; }
+
+/* Featured post */
+.featured-post {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-bottom: 1px solid var(--border);
+}
+.featured-visual {
+  background: var(--surface);
+  min-height: 500px;
+  position: relative;
+  overflow: hidden;
+}
+.featured-visual canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.featured-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,229,255,0.15), rgba(255,61,107,0.1));
+}
+.featured-content {
+  padding: 4rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--border);
+}
+.featured-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+.featured-dot { width: 6px; height: 6px; background: var(--accent2); border-radius: 50%; }
+.featured-content h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.featured-content p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+.post-meta {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.post-meta-dot { width: 3px; height: 3px; background: var(--muted); border-radius: 50%; }
+
+/* Blog grid */
+.blog-filters {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.filter-btn {
+  padding: 7px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  transition: all var(--transition);
+}
+.filter-btn:hover, .filter-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-top: none;
+}
+.blog-card {
+  background: var(--bg);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: background var(--transition);
+  position: relative;
+}
+.blog-card:hover { background: var(--surface); }
+.blog-card-cat {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.blog-card h3 {
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  flex: 1;
+}
+.blog-card p {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+.blog-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+.blog-card-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.blog-author-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.blog-author-name {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.blog-read-time {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+/* Newsletter inline */
+.newsletter-inline {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  padding: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+}
+.newsletter-inline h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.newsletter-inline p  { font-family: var(--font-serif); color: var(--muted); font-size: 0.95rem; }
+.newsletter-form {
+  display: flex;
+  gap: 0;
+  flex-shrink: 0;
+  min-width: 360px;
+}
+.newsletter-form input {
+  flex: 1;
+  padding: 12px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-right: none;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.newsletter-form input:focus { border-color: var(--accent); }
+.newsletter-form button {
+  padding: 12px 24px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.newsletter-form button:hover { background: transparent; color: var(--accent); }
+
+@media (max-width: 900px) {
+  .blog-hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .featured-post { grid-template-columns: 1fr; }
+  .featured-visual { min-height: 280px; }
+  .featured-content { border-left: none; border-top: 1px solid var(--border); }
+  .blog-grid { grid-template-columns: 1fr; }
+  .newsletter-inline { flex-direction: column; gap: 2rem; }
+  .newsletter-form { min-width: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">NEUR<span>A</span>L</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+    <a href="blog.html" class="active">Blog</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <a href="contact.html" class="nav-cta">Get Started</a>
+  <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-mobile" id="mobile-menu">
+  <button id="mobile-close" style="position:absolute;top:2rem;right:4vw;background:none;border:none;color:var(--text);font-size:2rem;">✕</button>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+</div>
+
+<main class="page">
+
+  <!-- Hero -->
+  <section class="blog-hero">
+    <div class="container">
+      <div class="blog-hero-inner">
+        <div>
+          <span class="label" style="display:block;margin-bottom:1.5rem;">NEURAL Journal</span>
+          <h1 class="anim-fade-up">Ideas at the<br><em class="serif" style="color:var(--accent);">Frontier</em></h1>
+        </div>
+        <div class="anim-fade-up anim-delay-2">
+          <p class="body-lg">Research deep-dives, engineering posts, product updates, and essays on the future of artificial intelligence — written by the people building it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <div class="featured-post">
+    <div class="featured-visual">
+      <canvas id="featuredCanvas"></canvas>
+      <div class="featured-visual-overlay"></div>
+    </div>
+    <div class="featured-content anim-fade-up">
+      <div class="featured-tag">
+        <div class="featured-dot"></div>
+        <span class="label" style="color:var(--accent2);">Featured · Research</span>
+      </div>
+      <h2>How We Cut Inference Latency by 60% Using Speculative Decoding</h2>
+      <p>A deep technical walkthrough of our latency reduction journey — from profiling GPU bottlenecks to implementing and tuning speculative decoding in production across 14 regions.</p>
+      <div class="post-meta" style="margin-bottom:2rem;">
+        <span>Marcus Reyes</span>
+        <div class="post-meta-dot"></div>
+        <span>March 18, 2026</span>
+        <div class="post-meta-dot"></div>
+        <span>22 min read</span>
+      </div>
+      <a href="#" class="btn btn-primary">Read the Post →</a>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="container">
+    <div class="blog-filters">
+      <button class="filter-btn active">All Posts</button>
+      <button class="filter-btn">Research</button>
+      <button class="filter-btn">Engineering</button>
+      <button class="filter-btn">Product</button>
+      <button class="filter-btn">Ethics & Safety</button>
+      <button class="filter-btn">Company</button>
+    </div>
+  </div>
+
+  <!-- Blog Grid -->
+  <div class="container" style="padding:0 4vw;">
+    <div class="blog-grid">
+
+      <div class="blog-card anim-fade-up">
+        <div class="blog-card-cat">Engineering</div>
+        <h3>Building a Production RAG Pipeline That Actually Scales</h3>
+        <p>The gap between a RAG demo and a production RAG system is enormous. Here's everything we learned building one that serves 340 enterprise customers.</p>
+        <div class="blog-card-footer">
+          <div class="blog-card-author">
+            <div class="blog-author-avatar" style="background:linear-gradient(135deg,var(--accent),rgba(0,229,255,0.4));color:var(--bg);">PK</div>
+            <span class="blog-author-name">P. Krishnan</span>
+          </div>
+          <span class="blog-read-time">14 min</span>
+        </div>
+      </div>
+
+      <div class="blog-card anim-fade-up anim-delay-1">
+        <div class="blog-card-cat">Research</div>
+        <h3>DPO vs RLHF: What We Learned After 1,000 Fine-Tuning Runs</h3>
+        <p>We ran the most comprehensive comparison of alignment techniques yet. The results surprised us, and they'll probably surprise you too.</p>
+        <div class="blog-card-footer">
+          <div class="blog-card-author">
+            <div class="blog-author-avatar" style="background:linear-gradient(135deg,var(--accent2),rgba(255,61,107,0.4));color:var(--bg);">AK</div>
+            <span class="blog-author-name">A. Kimura</span>
+          </div>
+          <span class="blog-read-time">19 min</span>
+        </div>
+      </div>
+
+      <div class="blog-card anim-fade-up anim-delay-2">
+        <div class="blog-card-cat">Product</div>
+        <h3>Announcing the NEURAL Agents SDK: Build Autonomous Workflows in Minutes</h3>
+        <p>Today we're releasing our full Agents SDK — multi-step reasoning, tool use, memory, and human-in-the-loop checkpoints. Here's how to get started.</p>
+        <div class="blog-card-footer">
+          <div class="blog-card-author">
+            <div class="blog-author-avatar" style="background:linear-gradient(135deg,var(--gold),rgba(240,192,96,0.4));color:var(--bg);">PN</div>
+            <span class="blog-author-name">P. Nair</span>
+          </div>
+          <span class="blog-read-time">8 min</span>
+        </div>
+      </div>
+
+      <div class="blog-card anim-fade-up">
+        <div class="blog-card-cat">Ethics & Safety</div>
+        <h3>Why We Open-Sourced Our Hallucination Benchmark</h3>
+        <p>Hallucination is an industry problem. Keeping benchmarks proprietary serves no one. We're releasing ours, and here's what we found building it.</p>
+        <div class="blog-card-footer">
+          <div class="blog-card-author">
+            <div class="blog-author-avatar" style="background:linear-gradient(135deg,#a0f,rgba(160,0,255,0.4));color:var(--bg);">ZB</div>
+            <span class="blog-author-name">Z. Bauer</span>
+          </div>
+          <span class="blog-read-time">11 min</span>
+        </div>
+      </div>
+
+      <div class="blog-card anim-fade-up anim-delay-1">
+        <div class="blog-card-cat">Engineering</div>
+        <h3>From 400ms to 72ms: A Case Study in GPU Kernel Optimization</h3>
+        <p>How we rewrote our attention kernels using FlashAttention 3 and custom CUDA to shave 328ms off our median response time. The gory details.</p>
+        <div class="blog-card-footer">
+          <div class="blog-card-author">
+            <div class="blog-author-avatar" style="background:linear-gradient(135deg,var(--accent),rgba(0,229,255,0.4));color:var(--bg);">MR</div>
+            <span class="blog-author-name">M. Reyes</span>
+          </div>
+          <span class="blog-read-time">26 min</span>
+        </div>
+      </div>
+
+      <div class="blog-card anim-fade-up anim-delay-2">
+        <div class="blog-card-cat">Company</div>
+        <h3>We Just Closed Our Series B. Here's What We're Building Next.</h3>
+        <p>$120M to build the missing infrastructure layer of the AI stack. Here's exactly what we plan to do with it, and why we chose Sequoia to lead.</p>
+        <div class="blog-card-footer">
+          <div class="blog-card-author">
+            <div class="blog-author-avatar" style="background:linear-gradient(135deg,var(--accent2),rgba(255,61,107,0.4));color:var(--bg);">AK</div>
+            <span class="blog-author-name">A. Kimura</span>
+          </div>
+          <span class="blog-read-time">6 min</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Newsletter -->
+    <div class="newsletter-inline anim-fade-up">
+      <div>
+        <h3>Get the NEURAL Digest</h3>
+        <p>Weekly roundup of our latest research, engineering posts, and product updates. No spam, ever.</p>
+      </div>
+      <div class="newsletter-form">
+        <input type="email" placeholder="engineer@company.com">
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo">NEUR<span>A</span>L</div><p>Building the intelligence infrastructure for the next era.</p><div class="social-links"><a href="#" class="social-link">𝕏</a><a href="#" class="social-link">in</a><a href="#" class="social-link">gh</a></div></div>
+      <div class="footer-col"><h4>Platform</h4><ul><li><a href="services.html">Foundation Models</a></li><li><a href="services.html">Inference API</a></li><li><a href="services.html">RAG Pipeline</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 NEURAL Technologies.</p><p>Built with precision · Powered by intelligence</p></div>
+  </div>
+</footer>
+
+<script src="js/theme.js"></script>
+<script>
+// Featured canvas
+(function() {
+  const c = document.getElementById('featuredCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  let W, H;
+  function resize() { W = c.width = c.offsetWidth; H = c.height = c.offsetHeight; }
+  resize(); new ResizeObserver(resize).observe(c);
+  const lines = Array.from({length:25}, () => ({
+    y: Math.random(), speed: Math.random()*0.0006+0.0002, width: Math.random()*2+0.3,
+    opacity: Math.random()*0.5+0.1, color: Math.random()>0.5?'0,229,255':'255,61,107'
+  }));
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#0d0d14'; ctx.fillRect(0,0,W,H);
+    lines.forEach(l => {
+      l.y += l.speed; if (l.y>1) l.y=0;
+      ctx.beginPath();
+      ctx.strokeStyle=`rgba(${l.color},${l.opacity})`;
+      ctx.lineWidth=l.width;
+      ctx.moveTo(0, l.y*H); ctx.lineTo(W, l.y*H);
+      ctx.stroke();
+    });
+    // grid
+    ctx.strokeStyle='rgba(255,255,255,0.03)'; ctx.lineWidth=0.5;
+    for(let x=0;x<W;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

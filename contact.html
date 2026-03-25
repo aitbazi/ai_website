@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — NEURAL</title>
+<link rel="stylesheet" href="css/theme.css">
+<style>
+/* ── CONTACT PAGE ── */
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 0;
+  min-height: calc(100vh - var(--nav-h));
+  border-bottom: 1px solid var(--border);
+}
+.contact-left {
+  padding: 6rem 5vw;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.contact-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 0% 0%, rgba(0,229,255,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+.contact-left h1 { font-size: clamp(3rem, 7vw, 6rem); letter-spacing: -0.05em; line-height: 0.9; margin-bottom: 2rem; }
+.contact-left p  { font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.75; color: var(--muted); max-width: 440px; margin-bottom: 3rem; }
+
+.contact-channels { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.2rem 1.5rem;
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.contact-channel:hover {
+  border-color: var(--border2);
+  background: var(--surface);
+  transform: translateX(6px);
+}
+.channel-icon {
+  width: 42px; height: 42px;
+  border: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+.contact-channel:hover .channel-icon {
+  border-color: var(--accent);
+  box-shadow: 0 0 16px var(--glow);
+}
+.channel-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.channel-value { font-size: 0.9rem; font-weight: 600; }
+
+/* Map placeholder */
+.contact-map {
+  margin-top: 3rem;
+  border: 1px solid var(--border);
+  height: 180px;
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.contact-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-pin {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.map-pin-dot {
+  width: 12px; height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin: 0 auto 6px;
+  box-shadow: 0 0 20px var(--glow), 0 0 60px var(--glow);
+  animation: pulse-glow 2s infinite;
+}
+.map-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* Form */
+.contact-right {
+  padding: 6rem 5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.contact-right h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.contact-right > p { font-family: var(--font-serif); color: var(--muted); font-size: 0.95rem; margin-bottom: 2.5rem; }
+.contact-form { display: flex; flex-direction: column; gap: 1.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* Interest checkboxes */
+.interest-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.interest-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  cursor: none;
+  transition: all var(--transition);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.interest-option input[type="checkbox"] { display: none; }
+.interest-option .check-box {
+  width: 14px; height: 14px;
+  border: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition);
+  font-size: 0.55rem;
+}
+.interest-option.selected {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.interest-option.selected .check-box {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+.interest-option:hover { border-color: var(--border2); }
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.submit-btn:hover {
+  background: transparent;
+  color: var(--accent);
+}
+.submit-btn::after {
+  content: '→';
+  margin-left: 0.5rem;
+}
+
+/* Success state */
+.success-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.5rem;
+  padding: 3rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.success-state.show { display: flex; }
+.success-icon {
+  width: 64px; height: 64px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  box-shadow: 0 0 40px var(--glow);
+}
+.success-state h3 { font-size: 1.5rem; }
+.success-state p  { font-family: var(--font-serif); color: var(--muted); }
+
+/* FAQ */
+.faq-section { padding: 6rem 0; border-top: 1px solid var(--border); }
+.faq-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; }
+.faq-list { display: flex; flex-direction: column; }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: none;
+  transition: color var(--transition);
+}
+.faq-q:hover { color: var(--accent); }
+.faq-arrow {
+  font-size: 0.8rem;
+  color: var(--muted);
+  transition: transform var(--transition), color var(--transition);
+  flex-shrink: 0;
+}
+.faq-item.open .faq-arrow { transform: rotate(180deg); color: var(--accent); }
+.faq-item.open .faq-q { color: var(--accent); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+.faq-item.open .faq-a { max-height: 300px; }
+.faq-a p {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.75;
+  padding-bottom: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .contact-wrap { grid-template-columns: 1fr; }
+  .contact-left { border-right: none; border-bottom: 1px solid var(--border); }
+  .form-row { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; gap: 3rem; }
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">NEUR<span>A</span>L</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="blog.html">Blog</a>
+    <a href="contact.html" class="active">Contact</a>
+  </div>
+  <a href="contact.html" class="nav-cta">Get Started</a>
+  <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-mobile" id="mobile-menu">
+  <button id="mobile-close" style="position:absolute;top:2rem;right:4vw;background:none;border:none;color:var(--text);font-size:2rem;">✕</button>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+</div>
+
+<main class="page">
+
+  <div class="contact-wrap">
+
+    <!-- Left: Info -->
+    <div class="contact-left anim-fade-up">
+      <div>
+        <span class="label" style="display:block;margin-bottom:1.5rem;">Get in Touch</span>
+        <h1>Let's build<br>something<br><em class="serif" style="color:var(--accent);">remarkable</em></h1>
+        <p>Whether you're ready to start a trial, want to talk to our sales team, or just have a question — we're here and we respond fast.</p>
+
+        <div class="contact-channels">
+          <div class="contact-channel">
+            <div class="channel-icon">📧</div>
+            <div>
+              <div class="channel-label">Email</div>
+              <div class="channel-value">hello@neural.ai</div>
+            </div>
+          </div>
+          <div class="contact-channel">
+            <div class="channel-icon">💬</div>
+            <div>
+              <div class="channel-label">Live Chat</div>
+              <div class="channel-value">Available 9am–6pm UTC · Mon–Fri</div>
+            </div>
+          </div>
+          <div class="contact-channel">
+            <div class="channel-icon">📞</div>
+            <div>
+              <div class="channel-label">Sales</div>
+              <div class="channel-value">+1 (415) 555-0198</div>
+            </div>
+          </div>
+          <div class="contact-channel">
+            <div class="channel-icon">🏢</div>
+            <div>
+              <div class="channel-label">HQ</div>
+              <div class="channel-value">548 Market St, San Francisco, CA</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-map">
+          <canvas id="mapCanvas"></canvas>
+          <div class="map-pin">
+            <div class="map-pin-dot"></div>
+            <div class="map-label">San Francisco, CA</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
+        <p style="font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;">Average response time</p>
+        <p style="font-size:2rem;font-weight:800;color:var(--accent);letter-spacing:-0.04em;">&lt; 2 hours</p>
+      </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div class="contact-right anim-fade-up anim-delay-1">
+      <h2>Send us a message</h2>
+      <p>Fill out the form and someone from our team will be in touch shortly.</p>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="input" placeholder="Aiko">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="input" placeholder="Kimura">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Work Email</label>
+          <input type="email" class="input" placeholder="you@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Company</label>
+          <input type="text" class="input" placeholder="Synthara Inc.">
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="margin-bottom:0.75rem;">I'm interested in</label>
+          <div class="interest-grid" id="interestGrid">
+            <div class="interest-option">
+              <div class="check-box">✓</div>
+              <span>Foundation Models</span>
+            </div>
+            <div class="interest-option">
+              <div class="check-box">✓</div>
+              <span>Inference API</span>
+            </div>
+            <div class="interest-option">
+              <div class="check-box">✓</div>
+              <span>RAG Pipeline</span>
+            </div>
+            <div class="interest-option">
+              <div class="check-box">✓</div>
+              <span>Agents SDK</span>
+            </div>
+            <div class="interest-option">
+              <div class="check-box">✓</div>
+              <span>Enterprise Plan</span>
+            </div>
+            <div class="interest-option">
+              <div class="check-box">✓</div>
+              <span>Just exploring</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="input" placeholder="Tell us about your project, use case, or just say hi..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+
+      <div class="success-state" id="successState">
+        <div class="success-icon">✓</div>
+        <h3>Message received!</h3>
+        <p>We'll get back to you within 2 hours during business hours. In the meantime, feel free to explore our docs.</p>
+        <a href="blog.html" class="btn btn-ghost">Read the Blog →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-grid">
+        <div>
+          <span class="label" style="display:block;margin-bottom:1.2rem;">FAQ</span>
+          <h2 class="heading-xl anim-fade-up">Common<br>Questions</h2>
+          <p class="body-md anim-fade-up anim-delay-1" style="margin-top:1rem;">Can't find what you need? Email us at <a href="mailto:hello@neural.ai" style="color:var(--accent);">hello@neural.ai</a></p>
+        </div>
+        <div class="faq-list anim-fade-up anim-delay-2">
+          <div class="faq-item">
+            <div class="faq-q">How does the free tier work? <span class="faq-arrow">↓</span></div>
+            <div class="faq-a"><p>The Starter plan gives you 1 million tokens per month on neural-7b for free, forever. No credit card required. When you're ready to scale, upgrade to Pro or Enterprise at any time.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Can I fine-tune on my own private data? <span class="faq-arrow">↓</span></div>
+            <div class="faq-a"><p>Yes. Pro and Enterprise plans include fine-tuning. Your data is encrypted in transit and at rest, isolated to your account, and never used to train shared models. Enterprise customers can deploy fully air-gapped fine-tuning environments.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">What is your uptime SLA? <span class="faq-arrow">↓</span></div>
+            <div class="faq-a"><p>Pro customers receive a 99.9% uptime SLA backed by credits. Enterprise customers receive 99.99% SLA with a dedicated on-call team and root cause analysis for any incident within 24 hours.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Do you support on-premises deployment? <span class="faq-arrow">↓</span></div>
+            <div class="faq-a"><p>Yes, for Enterprise customers. We support VPC deployment on AWS, GCP, and Azure, as well as fully on-premises deployment on bare metal. Contact our sales team to discuss your infrastructure requirements.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">What compliance certifications do you hold? <span class="faq-arrow">↓</span></div>
+            <div class="faq-a"><p>We are SOC 2 Type II certified, GDPR compliant, and offer HIPAA-eligible configurations for Enterprise customers. We are also ISO 27001 certified and can provide audit reports upon request under NDA.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo">NEUR<span>A</span>L</div><p>Building the intelligence infrastructure for the next era.</p><div class="social-links"><a href="#" class="social-link">𝕏</a><a href="#" class="social-link">in</a><a href="#" class="social-link">gh</a></div></div>
+      <div class="footer-col"><h4>Platform</h4><ul><li><a href="services.html">Foundation Models</a></li><li><a href="services.html">Inference API</a></li><li><a href="services.html">RAG Pipeline</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 NEURAL Technologies.</p><p>Built with precision · Powered by intelligence</p></div>
+  </div>
+</footer>
+
+<script src="js/theme.js"></script>
+<script>
+// Map canvas
+(function() {
+  const c = document.getElementById('mapCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  function resize() { c.width = c.offsetWidth; c.height = c.offsetHeight; }
+  resize(); new ResizeObserver(resize).observe(c);
+  function draw() {
+    const W = c.width, H = c.height;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = '#0d0d14'; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle = 'rgba(0,229,255,0.06)'; ctx.lineWidth = 0.5;
+    for (let x = 0; x < W; x += 30) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 30) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+    const cx = W/2, cy = H/2;
+    [60,40,20].forEach((r,i) => {
+      ctx.beginPath();
+      ctx.arc(cx,cy,r,0,Math.PI*2);
+      ctx.strokeStyle = `rgba(0,229,255,${0.05*(i+1)})`;
+      ctx.lineWidth = 1; ctx.stroke();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// Interest options
+document.querySelectorAll('.interest-option').forEach(opt => {
+  opt.addEventListener('click', () => opt.classList.toggle('selected'));
+});
+
+// Form submit
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  this.style.display = 'none';
+  document.getElementById('successState').classList.add('show');
+});
+</script>
+</body>
+</html>
